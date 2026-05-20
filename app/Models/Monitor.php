@@ -20,6 +20,7 @@ class Monitor extends Model
 
     protected $casts = [
         'last_checked_at' => 'datetime',
+        'uptime_percentage' => 'decimal:2',
     ];
 
     protected $attributes = [
