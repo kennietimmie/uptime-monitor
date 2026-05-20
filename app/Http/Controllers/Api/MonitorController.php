@@ -13,6 +13,11 @@ use Illuminate\Http\Response;
 
 class MonitorController extends Controller
 {
+    /**
+     * List all monitors.
+     * Returns a collection of monitor resources.
+     * @return JsonResponse
+     */
     public function index(): JsonResponse
     {
         return response()->json([
@@ -20,6 +25,11 @@ class MonitorController extends Controller
         ], Response::HTTP_OK);
     }
 
+    /**
+     * Create a new monitor.
+     * Validates the input and returns the created monitor resource.
+     * @return JsonResponse
+     */
     public function store(StoreMonitorRequest $request): JsonResponse
     {
         $validated = $request->validated();
@@ -34,14 +44,13 @@ class MonitorController extends Controller
         ], Response::HTTP_CREATED);
     }
 
+    /**
+     * Get the monitoring history for a specific monitor.
+     * Supports pagination with a customizable 'per_page' query parameter (default: 15, max: 100).
+     * @return JsonResponse
+     */
     public function history(Request $request, Monitor $monitor): JsonResponse
     {
-
-        // if (! $monitor->exists) {
-        //     return response()->json([
-        //         'message' => 'Monitor not found.',
-        //     ], Response::HTTP_NOT_FOUND);
-        // }
 
         $perPage = min((int) $request->input('per_page', 15), 100);
 
