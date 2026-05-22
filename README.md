@@ -23,8 +23,8 @@ A simple uptime monitoring system built with Laravel 13 that tracks website avai
 ### 1. Clone Repository
 
 ```bash
-git clone <your-repo-url>
-cd <project-folder>
+git clone https://github.com/kennietimmie/uptime-monitor
+cd uptime-monitor
 ```
 
 
